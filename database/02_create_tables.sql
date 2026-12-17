@@ -1,0 +1,54 @@
+USE EventProDB;
+GO
+
+CREATE TABLE Venue (
+    VenueID INT IDENTITY(1,1) PRIMARY KEY,
+    VenueName NVARCHAR(100) NOT NULL,
+    City NVARCHAR(50) NOT NULL,
+    Capacity INT NOT NULL CHECK (Capacity > 0),
+);
+GO
+
+CREATE TABLE Attendee (
+    AttendeeID INT IDENTITY(1,1) PRIMARY KEY,
+    FirstName NVARCHAR(50) NOT NULL,
+    LastName NVARCHAR(50) NOT NULL,
+    Email NVARCHAR(100) NOT NULL UNIQUE,
+);
+GO
+
+CREATE TABLE Vendor (
+    VendorID INT IDENTITY(1,1) PRIMARY KEY,
+    VendorName NVARCHAR(100) NOT NULL,
+    ServiceType NVARCHAR(50) NOT NULL
+);
+GO
+
+CREATE TABLE Event (
+    EventID INT IDENTITY(1,1) PRIMARY KEY,
+    EventName NVARCHAR(150) NOT NULL,
+    VenueID INT NOT NULL REFERENCES Venue(VenueID),
+    EventDate DATETIME2 NOT NULL,
+    TicketsSold INT NOT NULL DEFAULT 0,
+    Status NVARCHAR(20) NOT NULL DEFAULT 'Scheduled'
+);
+GO
+
+CREATE TABLE Ticket (
+    TicketID INT IDENTITY(1,1) PRIMARY KEY,
+    EventID INT NOT NULL REFERENCES Event(EventID),
+    AttendeeID INT NOT NULL REFERENCES Attendee(AttendeeID),
+    TicketType NVARCHAR(30) NOT NULL,
+    Price DECIMAL(10,2) NOT NULL CHECK (Price >= 0),
+    PurchaseDate DATETIME2 NOT NULL
+);
+GO
+
+CREATE TABLE VendorBooking (
+    BookingID INT IDENTITY(1,1) PRIMARY KEY,
+    EventID INT NOT NULL REFERENCES Event(EventID),
+    VendorID INT NOT NULL REFERENCES Vendor(VendorID),
+    BookingDate DATE NOT NULL,
+    Cost DECIMAL(10,2) NOT NULL
+);
+GO

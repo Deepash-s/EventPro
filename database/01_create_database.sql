@@ -1,0 +1,5 @@
+CREATE DATABASE EventProDB;
+GO
+
+USE EventProDB;
+GO
